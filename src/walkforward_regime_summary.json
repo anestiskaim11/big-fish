@@ -1,0 +1,13 @@
+{
+  "strategy": "regime-adaptive-blend-v1",
+  "validation_date": "2026-06-24T12:35:14.838396+00:00",
+  "windows_evaluated": 7,
+  "windows_total": 7,
+  "mean_test_excess_sharpe_delta": -0.0721,
+  "median_test_excess_sharpe_delta": -0.0085,
+  "std_test_excess_sharpe_delta": 0.1661,
+  "max_test_excess_sharpe_delta": 0.1336,
+  "min_test_excess_sharpe_delta": -0.4268,
+  "win_rate_excess_sharpe": 0.42857142857142855,
+  "verdict": "NOT VALIDATED: regime-adaptive blend does not consistently outperform static blend"
+}

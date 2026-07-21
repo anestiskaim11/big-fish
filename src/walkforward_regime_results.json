@@ -1,0 +1,296 @@
+[
+  {
+    "window": "w1_2007-2018",
+    "periods": {
+      "train": "2007-01-01 to 2014-12-31",
+      "val": "2015-01-01 to 2018-12-31",
+      "test": "2019-01-01 to 2022-06-30"
+    },
+    "regime_adaptive": {
+      "val_excess_sharpe": 1.5144,
+      "val_total_sharpe": 1.6637,
+      "val_excess_return": 3.7825,
+      "test_excess_sharpe": 0.7442,
+      "test_total_sharpe": 0.9433,
+      "test_excess_return": 0.8228,
+      "test_hit_rate": 0.512,
+      "test_max_dd": 0.4345,
+      "test_avg_turnover": 0.0897
+    },
+    "static_baseline": {
+      "val_excess_sharpe": 1.4028,
+      "val_total_sharpe": 1.582,
+      "val_excess_return": 3.1519,
+      "test_excess_sharpe": 0.8754,
+      "test_total_sharpe": 1.0437,
+      "test_excess_return": 1.0628,
+      "test_hit_rate": 0.5104,
+      "test_max_dd": 0.4211,
+      "test_avg_turnover": 0.0718
+    },
+    "delta": {
+      "val_excess_sharpe_delta": 0.1116,
+      "test_excess_sharpe_delta": -0.1312,
+      "test_total_sharpe_delta": -0.1004,
+      "test_excess_return_delta": -0.24,
+      "test_hit_rate_delta": 0.0016
+    },
+    "regime_wins": {
+      "test_excess_sharpe": false,
+      "test_total_sharpe": false,
+      "test_excess_return": false
+    }
+  },
+  {
+    "window": "w2_2007-2014",
+    "periods": {
+      "train": "2007-01-01 to 2012-12-31",
+      "val": "2013-01-01 to 2014-12-31",
+      "test": "2015-01-01 to 2018-12-31"
+    },
+    "regime_adaptive": {
+      "val_excess_sharpe": 0.9232,
+      "val_total_sharpe": 1.1807,
+      "val_excess_return": 0.2696,
+      "test_excess_sharpe": 1.5099,
+      "test_total_sharpe": 1.6608,
+      "test_excess_return": 3.6887,
+      "test_hit_rate": 0.5426,
+      "test_max_dd": 0.3125,
+      "test_avg_turnover": 0.0706
+    },
+    "static_baseline": {
+      "val_excess_sharpe": 1.1474,
+      "val_total_sharpe": 1.3541,
+      "val_excess_return": 0.3989,
+      "test_excess_sharpe": 1.3763,
+      "test_total_sharpe": 1.5563,
+      "test_excess_return": 3.0222,
+      "test_hit_rate": 0.5399,
+      "test_max_dd": 0.2933,
+      "test_avg_turnover": 0.0589
+    },
+    "delta": {
+      "val_excess_sharpe_delta": -0.2242,
+      "test_excess_sharpe_delta": 0.1336,
+      "test_total_sharpe_delta": 0.1045,
+      "test_excess_return_delta": 0.6665,
+      "test_hit_rate_delta": 0.0027
+    },
+    "regime_wins": {
+      "test_excess_sharpe": true,
+      "test_total_sharpe": true,
+      "test_excess_return": true
+    }
+  },
+  {
+    "window": "w3_2009-2018",
+    "periods": {
+      "train": "2009-01-01 to 2016-12-31",
+      "val": "2017-01-01 to 2018-12-31",
+      "test": "2019-01-01 to 2022-06-30"
+    },
+    "regime_adaptive": {
+      "val_excess_sharpe": 0.9358,
+      "val_total_sharpe": 0.4041,
+      "val_excess_return": 0.1074,
+      "test_excess_sharpe": 0.8157,
+      "test_total_sharpe": 1.009,
+      "test_excess_return": 1.0168,
+      "test_hit_rate": 0.5183,
+      "test_max_dd": 0.4365,
+      "test_avg_turnover": 0.1254
+    },
+    "static_baseline": {
+      "val_excess_sharpe": 0.6867,
+      "val_total_sharpe": 0.2966,
+      "val_excess_return": 0.074,
+      "test_excess_sharpe": 0.7849,
+      "test_total_sharpe": 0.9761,
+      "test_excess_return": 0.9267,
+      "test_hit_rate": 0.504,
+      "test_max_dd": 0.4287,
+      "test_avg_turnover": 0.0773
+    },
+    "delta": {
+      "val_excess_sharpe_delta": 0.2492,
+      "test_excess_sharpe_delta": 0.0308,
+      "test_total_sharpe_delta": 0.0329,
+      "test_excess_return_delta": 0.0901,
+      "test_hit_rate_delta": 0.0144
+    },
+    "regime_wins": {
+      "test_excess_sharpe": true,
+      "test_total_sharpe": true,
+      "test_excess_return": true
+    }
+  },
+  {
+    "window": "w4_2007-2019",
+    "periods": {
+      "train": "2007-01-01 to 2016-12-31",
+      "val": "2017-01-01 to 2019-12-31",
+      "test": "2020-01-01 to 2023-06-30"
+    },
+    "regime_adaptive": {
+      "val_excess_sharpe": 0.6294,
+      "val_total_sharpe": 0.9835,
+      "val_excess_return": 0.1613,
+      "test_excess_sharpe": 0.028,
+      "test_total_sharpe": 0.3841,
+      "test_excess_return": -0.1675,
+      "test_hit_rate": 0.4888,
+      "test_max_dd": 0.4495,
+      "test_avg_turnover": 0.1046
+    },
+    "static_baseline": {
+      "val_excess_sharpe": 0.4868,
+      "val_total_sharpe": 0.9347,
+      "val_excess_return": 0.1092,
+      "test_excess_sharpe": 0.0364,
+      "test_total_sharpe": 0.4307,
+      "test_excess_return": -0.1166,
+      "test_hit_rate": 0.4952,
+      "test_max_dd": 0.3746,
+      "test_avg_turnover": 0.0853
+    },
+    "delta": {
+      "val_excess_sharpe_delta": 0.1426,
+      "test_excess_sharpe_delta": -0.0085,
+      "test_total_sharpe_delta": -0.0466,
+      "test_excess_return_delta": -0.0509,
+      "test_hit_rate_delta": -0.0064
+    },
+    "regime_wins": {
+      "test_excess_sharpe": false,
+      "test_total_sharpe": false,
+      "test_excess_return": false
+    }
+  },
+  {
+    "window": "w5_2007-2020",
+    "periods": {
+      "train": "2007-01-01 to 2017-12-31",
+      "val": "2018-01-01 to 2020-12-31",
+      "test": "2021-01-01 to 2023-12-31"
+    },
+    "regime_adaptive": {
+      "val_excess_sharpe": 1.7477,
+      "val_total_sharpe": 2.1056,
+      "val_excess_return": 4.5998,
+      "test_excess_sharpe": 0.0292,
+      "test_total_sharpe": 0.2294,
+      "test_excess_return": -0.1009,
+      "test_hit_rate": 0.484,
+      "test_max_dd": 0.4563,
+      "test_avg_turnover": 0.1288
+    },
+    "static_baseline": {
+      "val_excess_sharpe": 1.6853,
+      "val_total_sharpe": 2.079,
+      "val_excess_return": 3.9594,
+      "test_excess_sharpe": 0.456,
+      "test_total_sharpe": 0.5412,
+      "test_excess_return": 0.1874,
+      "test_hit_rate": 0.496,
+      "test_max_dd": 0.3552,
+      "test_avg_turnover": 0.0918
+    },
+    "delta": {
+      "val_excess_sharpe_delta": 0.0624,
+      "test_excess_sharpe_delta": -0.4268,
+      "test_total_sharpe_delta": -0.3118,
+      "test_excess_return_delta": -0.2884,
+      "test_hit_rate_delta": -0.012
+    },
+    "regime_wins": {
+      "test_excess_sharpe": false,
+      "test_total_sharpe": false,
+      "test_excess_return": false
+    }
+  },
+  {
+    "window": "w6_2007-2021",
+    "periods": {
+      "train": "2007-01-01 to 2018-12-31",
+      "val": "2019-01-01 to 2021-06-30",
+      "test": "2021-07-01 to 2024-12-31"
+    },
+    "regime_adaptive": {
+      "val_excess_sharpe": 1.6202,
+      "val_total_sharpe": 1.8636,
+      "val_excess_return": 3.0449,
+      "test_excess_sharpe": 1.055,
+      "test_total_sharpe": 1.5844,
+      "test_excess_return": 2.1046,
+      "test_hit_rate": 0.5215,
+      "test_max_dd": 0.2504,
+      "test_avg_turnover": 0.1081
+    },
+    "static_baseline": {
+      "val_excess_sharpe": 1.4014,
+      "val_total_sharpe": 1.7084,
+      "val_excess_return": 2.111,
+      "test_excess_sharpe": 1.1615,
+      "test_total_sharpe": 1.6846,
+      "test_excess_return": 2.3812,
+      "test_hit_rate": 0.5183,
+      "test_max_dd": 0.2604,
+      "test_avg_turnover": 0.0738
+    },
+    "delta": {
+      "val_excess_sharpe_delta": 0.2189,
+      "test_excess_sharpe_delta": -0.1065,
+      "test_total_sharpe_delta": -0.1003,
+      "test_excess_return_delta": -0.2766,
+      "test_hit_rate_delta": 0.0032
+    },
+    "regime_wins": {
+      "test_excess_sharpe": false,
+      "test_total_sharpe": false,
+      "test_excess_return": false
+    }
+  },
+  {
+    "window": "full_2007-2025",
+    "periods": {
+      "train": "2007-01-01 to 2018-12-31",
+      "val": "2019-01-01 to 2021-12-31",
+      "test": "2022-01-01 to 2025-12-31"
+    },
+    "regime_adaptive": {
+      "val_excess_sharpe": 1.396,
+      "val_total_sharpe": 1.6983,
+      "val_excess_return": 3.5546,
+      "test_excess_sharpe": 0.6766,
+      "test_total_sharpe": 1.2869,
+      "test_excess_return": 1.4853,
+      "test_hit_rate": 0.5073,
+      "test_max_dd": 0.3871,
+      "test_avg_turnover": 0.1262
+    },
+    "static_baseline": {
+      "val_excess_sharpe": 1.2295,
+      "val_total_sharpe": 1.5871,
+      "val_excess_return": 2.5345,
+      "test_excess_sharpe": 0.6726,
+      "test_total_sharpe": 1.3011,
+      "test_excess_return": 1.4307,
+      "test_hit_rate": 0.5113,
+      "test_max_dd": 0.4153,
+      "test_avg_turnover": 0.093
+    },
+    "delta": {
+      "val_excess_sharpe_delta": 0.1665,
+      "test_excess_sharpe_delta": 0.004,
+      "test_total_sharpe_delta": -0.0143,
+      "test_excess_return_delta": 0.0546,
+      "test_hit_rate_delta": -0.004
+    },
+    "regime_wins": {
+      "test_excess_sharpe": true,
+      "test_total_sharpe": false,
+      "test_excess_return": true
+    }
+  }
+]

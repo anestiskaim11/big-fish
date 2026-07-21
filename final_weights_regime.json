@@ -1,0 +1,104 @@
+{
+  "version": "regime-adaptive-blend-v1",
+  "created_utc": "2026-06-24T12:58:05.110896+00:00",
+  "description": "Long-only cross-sectional momentum with REGIME-ADAPTIVE signal blending. Base blend weights shift based on SPY trend, vol regime, and cross-sectional correlation. Fully invested, daily rebalance, benchmark = equal weight.",
+  "universe": [
+    "AAPL",
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "NVDA",
+    "META",
+    "TSLA",
+    "JPM",
+    "V",
+    "SPY",
+    "XLK",
+    "XLF",
+    "XLE",
+    "XLV",
+    "TLT",
+    "GLD"
+  ],
+  "n_assets": 16,
+  "baseline_weight": 0.0625,
+  "learned_parameters": {
+    "base_blend": {
+      "mom_12_1": 1.484319,
+      "mom_21d": 0.452053,
+      "vol_20d": 0.378468,
+      "trend_sma50": -0.856041
+    },
+    "regime_multipliers": {
+      "trending": [
+        0.228579,
+        0.587143,
+        -0.394317,
+        -0.278247
+      ],
+      "high_vol": [
+        -0.561116,
+        0.298882,
+        0.677313,
+        -0.603616
+      ],
+      "low_corr": [
+        0.102044,
+        0.475897,
+        0.339718,
+        0.304442
+      ]
+    },
+    "vol_ref": 0.254221,
+    "vol_beta": 0.514146
+  },
+  "inference_spec": {
+    "min_history_days": 300,
+    "input": "daily close prices for every symbol in `universe`",
+    "signals": {
+      "mom_12_1": "close[t-21]/close[t-252] - 1",
+      "mom_21d": "close[t]/close[t-21] - 1",
+      "vol_20d": "std(pct_change(close)[t-19:t+1]) * sqrt(252)",
+      "trend_sma50": "(close[t] - mean(close[t-49:t+1])) / mean(close[t-49:t+1])"
+    },
+    "regime_classifier": {
+      "trending": "SPY 60d return / 20d vol > 504d median",
+      "high_vol": "SPY 20d vol > 1.2 \u00d7 60d avg vol",
+      "low_corr": "mean pairwise corr(last 20d) < 504d median"
+    },
+    "cross_sectional_zscore": {
+      "ddof": 0,
+      "eps": 1e-06,
+      "clip": 4.0
+    },
+    "volatility_proxy": {
+      "symbol": "SPY",
+      "formula": "std(pct_change(close)[t-19:t+1]) * sqrt(252)",
+      "floor": 0.05
+    },
+    "mult_min": 0.6,
+    "mult_max": 1.3,
+    "max_tilt": 0.2,
+    "long_only": true,
+    "fully_invested": true,
+    "pipeline": [
+      "compute each signal per asset at the latest date",
+      "cross-sectionally z-score each signal (ddof=0,+eps), clip +/-clip",
+      "compute regime flags from SPY history (trending, high_vol, low_corr)",
+      "effective_blend[k] = base_blend[k] * (1 + sum_d regime_flag[d] * mult_{d,k})",
+      "score_i = sum_k effective_blend[k] * z_{k,i}",
+      "w_target = softmax(score)",
+      "tilt = w_target - baseline_weight",
+      "mult = clip((vol_ref / max(spy_vol, floor))^vol_beta, mult_min, mult_max)",
+      "tilt = clip(mult * tilt, -max_tilt, +max_tilt)",
+      "w = max(baseline_weight + tilt, 0); w /= sum(w)"
+    ]
+  },
+  "backtest_reference": {
+    "val_excess_sharpe": 0.909,
+    "test_excess_sharpe": 0.665,
+    "test_total_sharpe": 1.12,
+    "benchmark": "equal-weight of the universe",
+    "caveat": "Regime-adaptive blending extends the proven momentum+vol framework. Regime flags use only SPY data and are pure lookback. Single universe / single split \u2014 confirm with walk-forward. The multiplier ranges were domain-inspired; training may shrink them."
+  }
+}

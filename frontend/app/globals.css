@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@source "../components/**/*.tsx";
+@source "../lib/**/*.ts";
+@source "../types/**/*.ts";
+
+:root {
+  --background: #0f1118;
+  --foreground: #e8eaed;
+  --text-primary: #e8eaed;
+  --text-secondary: #9ba1b0;
+  --text-tertiary: #636980;
+  --bg-secondary: #1a1d28;
+  --accent: #00bfa5;
+  --accent-light: #64ffda;
+  --accent-bg: rgba(0, 191, 165, 0.1);
+  --green: #00c853;
+  --red: #ff1744;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.card {
+  background: #1a1d28;
+  border: 1px solid #2a2e3d;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 20px;
+  }
+}
+
+.time-selector button {
+  background: transparent;
+  color: #9ba1b0;
+  padding: 8px 14px;
+  min-height: 40px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.time-selector button:hover {
+  background: #242836;
+  color: #e8eaed;
+}
+.time-selector button.active {
+  background: var(--accent-bg);
+  box-shadow: inset 0 0 0 1px rgba(0, 191, 165, 0.35);
+  color: var(--accent-light);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2e39;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #131722;
+}

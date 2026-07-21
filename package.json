@@ -1,0 +1,14 @@
+{
+  "name": "bigfish",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "backfill": "node scripts/backfill.mjs",
+    "backfill-news": "node scripts/backfill-news.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "@vercel/analytics": "^2.0.1",
+    "dotenv": "^16.4.7"
+  }
+}

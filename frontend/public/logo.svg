@@ -1,0 +1,12 @@
+<svg viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M32 12C32 12 28 4 18 4C10 4 4 8 0 12C4 16 10 20 18 20C28 20 32 12 32 12Z"
+        fill="url(#fish-grad)" opacity="0.9"/>
+  <circle cx="22" cy="11" r="2" fill="#0f1118"/>
+  <path d="M36 12L40 6V18L36 12Z" fill="url(#fish-grad)" opacity="0.7"/>
+  <defs>
+    <linearGradient id="fish-grad" x1="0" y1="12" x2="40" y2="12">
+      <stop offset="0%" stop-color="#00bfa5"/>
+      <stop offset="100%" stop-color="#448aff"/>
+    </linearGradient>
+  </defs>
+</svg>
