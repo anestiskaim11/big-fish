@@ -185,7 +185,7 @@ export async function getLatestAccountSnapshot(): Promise<AlpacaAccountRow | nul
 export async function getAlpacaEquityTicksSince(sinceIso: string): Promise<AlpacaEquityTickRow[]> {
   const { data, error } = await supabase
     .from("alpaca_account_equity_ticks")
-    .select("sampled_at,equity,portfolio_value,cash,raw")
+    .select("sampled_at,equity,portfolio_value,cash")
     .gte("sampled_at", sinceIso)
     .order("sampled_at", { ascending: true });
   if (error) throw error;
@@ -195,7 +195,7 @@ export async function getAlpacaEquityTicksSince(sinceIso: string): Promise<Alpac
 export async function getLatestAlpacaEquityTick(): Promise<AlpacaEquityTickRow | null> {
   const { data, error } = await supabase
     .from("alpaca_account_equity_ticks")
-    .select("sampled_at,equity,portfolio_value,cash,raw")
+    .select("sampled_at,equity,portfolio_value,cash")
     .order("sampled_at", { ascending: false })
     .limit(1)
     .maybeSingle();
