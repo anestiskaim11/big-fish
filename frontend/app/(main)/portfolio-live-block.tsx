@@ -13,7 +13,7 @@ import {
 } from "@/lib/portfolio";
 import type { BenchInput } from "@/lib/performanceMetrics";
 import type { AiTradingRow, AlpacaCurrentHoldingRow } from "@/lib/types";
-import { createTwoMinutePortfolioPoll, subscribeAlpacaEquityTicks } from "@/lib/alpacaEquityPoll";
+import { subscribeAlpacaEquityTicks } from "@/lib/alpacaEquityPoll";
 import { getAlpacaEquityTicksSince } from "@/lib/supabase";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DashboardHero } from "./portfolio-hero";
@@ -59,10 +59,9 @@ export function PortfolioLiveBlock({
 
   useEffect(() => {
     void refreshToday();
-    const stopPoll = createTwoMinutePortfolioPoll(() => void refreshToday());
+    // Realtime INSERT refetch only (no 2m poll) — avoids duplicate full-day tick queries per server sample.
     const stopRt = subscribeAlpacaEquityTicks(() => void refreshToday());
     return () => {
-      stopPoll();
       stopRt();
     };
   }, [refreshToday]);
