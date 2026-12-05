@@ -172,11 +172,11 @@ Deno.serve(async (_req) => {
     .filter((s): s is string => typeof s === "string");
 
   try {
+    // `raw` is NOT NULL with default '{}'; omit to avoid storing full Alpaca account JSON on every tick.
     const { error: tickErr } = await sb.from("alpaca_account_equity_ticks").insert({
       equity,
       portfolio_value: portfolioValue,
       cash,
-      raw: account,
     });
     if (tickErr) throw tickErr;
 

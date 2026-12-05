@@ -98,7 +98,6 @@ export interface AlpacaEquityTickRow {
   equity: number | null;
   portfolio_value: number | null;
   cash: number | null;
-  raw: unknown;
 }
 
 /** Daily account snapshot from Alpaca (one row per NY calendar date). */
